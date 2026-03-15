@@ -1,0 +1,43 @@
+seed: 13
+device: cuda
+task: cls
+save_dir: experiments/runs/mnist_cls
+data:
+  dataset: mnist
+  batch_size: 256
+  num_workers: 2
+  train_val_split: 0.9
+model:
+  hidden: [512, 256]
+  activation: relu
+  layernorm: false
+optimizer:
+  opt: adamw
+  lr: 0.001
+  weight_decay: 0.01
+logging:
+  log_interval: 100
+  eval_interval: 500
+trainer:
+  epochs: 10
+  grad_clip: 1.0
+rsb:
+  enabled: true
+  T_inner: 200
+  cycles: 10
+  k_policy: percent
+  k_percent: [0.2, 0.2]
+  score: a_times_delta
+  ema: 0.7
+  skinny_train_epochs: 3
+  skinny_lr: 0.001
+  skinny_weight_decay: 0.0
+  residual_target: logit_residual
+  merge_mode: weight_mix
+  merge_alpha: 0.5
+  func_add_ridge: 0.001
+  distill_tau: 1.5
+  distill_alpha: 0.5
+  reset_optim_states: true
+  warmup_steps: 50
+  selection_inertia: 0.3

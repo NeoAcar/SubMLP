@@ -1,0 +1,43 @@
+seed: 21
+device: cuda
+task: cls
+save_dir: experiments/runs/cifar10_tabular
+data:
+  dataset: cifar10_tabular
+  batch_size: 256
+  num_workers: 4
+  train_val_split: 0.9
+model:
+  hidden: [1024, 512, 256]
+  activation: relu
+  layernorm: true
+optimizer:
+  opt: adamw
+  lr: 0.0005
+  weight_decay: 0.01
+logging:
+  log_interval: 200
+  eval_interval: 600
+trainer:
+  epochs: 15
+  grad_clip: 1.0
+rsb:
+  enabled: true
+  T_inner: 300
+  cycles: 12
+  k_policy: percent
+  k_percent: [0.2, 0.2, 0.2]
+  score: taylor
+  ema: 0.8
+  skinny_train_epochs: 3
+  skinny_lr: 0.0005
+  skinny_weight_decay: 0.0
+  residual_target: kl_distill
+  merge_mode: distill_merge
+  merge_alpha: 0.3
+  func_add_ridge: 0.001
+  distill_tau: 2.0
+  distill_alpha: 0.3
+  reset_optim_states: true
+  warmup_steps: 100
+  selection_inertia: 0.4

@@ -1,0 +1,43 @@
+seed: 7
+device: cpu
+task: reg
+save_dir: experiments/runs/toy_reg
+data:
+  dataset: synthetic_reg
+  batch_size: 128
+  num_workers: 0
+  train_val_split: 0.85
+model:
+  hidden: [128, 128]
+  activation: gelu
+  layernorm: false
+optimizer:
+  opt: adamw
+  lr: 0.001
+  weight_decay: 0.0
+logging:
+  log_interval: 50
+  eval_interval: 200
+trainer:
+  epochs: 20
+  grad_clip: null
+rsb:
+  enabled: true
+  T_inner: 100
+  cycles: 8
+  k_policy: percent
+  k_percent: [0.3, 0.3]
+  score: grad_norm
+  ema: 0.5
+  skinny_train_epochs: 2
+  skinny_lr: 0.001
+  skinny_weight_decay: 0.0
+  residual_target: label_residual
+  merge_mode: func_add
+  merge_alpha: 0.3
+  func_add_ridge: 0.01
+  distill_tau: 1.5
+  distill_alpha: 0.5
+  reset_optim_states: true
+  warmup_steps: 30
+  selection_inertia: 0.2
